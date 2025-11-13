@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy - Your Complete E-Commerce Solution</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="container nav-container">
+                <div class="logo">
+                    <h1>Shop<span>Easy</span></h1>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#contact" class="nav-link">Contact Us</a></li>
+                    <li><a href="#about" class="nav-link">About Us</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="btn-secondary" id="loginBtn">Login</button>
+                    <button class="btn-primary" id="registerBtn">Register</button>
+                    <button class="btn-icon" id="cartBtn">
+                        <span class="cart-icon">🛒</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to ShopEasy</h1>
+                <p class="hero-subtitle">Your one-stop destination for quality products at unbeatable prices</p>
+                <button class="btn-large btn-primary" onclick="scrollToSection('products')">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>We would love to hear from you. Our customer care team is always ready to help.</p>
+                    <div class="info-item">
+                        <strong>Email:</strong> support@shopeasy.com
+                    </div>
+                    <div class="info-item">
+                        <strong>Phone:</strong> +91 98765 43210
+                    </div>
+                    <div class="info-item">
+                        <strong>Address:</strong> 123 Shopping Street, Mumbai, India
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Name *</label>
+                        <input type="text" id="contactName" required>
+                        <span class="error-message" id="contactNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email *</label>
+                        <input type="email" id="contactEmail" required>
+                        <span class="error-message" id="contactEmailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message *</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                        <span class="error-message" id="contactMessageError"></span>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About ShopEasy</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Trusted E-Commerce Partner</h3>
+                    <p>ShopEasy has been serving customers across India since 2020, providing quality products at competitive prices. We believe in customer satisfaction and strive to deliver the best shopping experience.</p>
+                    <p>Our mission is to make online shopping accessible, affordable, and enjoyable for everyone. With a wide range of products and secure payment options, we are committed to being your preferred shopping destination.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h4>10,000+</h4>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>5,000+</h4>
+                        <p>Products</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p>Cities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address *</label>
+                    <input type="email" id="loginEmail" required>
+                    <span class="error-message" id="loginEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" required>
+                    <span class="error-message" id="loginPasswordError"></span>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Login</button>
+                <p class="form-footer">Do not have an account? <a href="#" id="switchToRegister">Register here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close" id="closeRegister">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name *</label>
+                    <input type="text" id="registerName" required>
+                    <span class="error-message" id="registerNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email Address *</label>
+                    <input type="email" id="registerEmail" required>
+                    <span class="error-message" id="registerEmailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Phone Number *</label>
+                    <input type="tel" id="registerPhone" required>
+                    <span class="error-message" id="registerPhoneError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password *</label>
+                    <input type="password" id="registerPassword" required>
+                    <span class="error-message" id="registerPasswordError"></span>
+                    <small>Password must be at least 8 characters with uppercase, lowercase, and number</small>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirm Password *</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                    <span class="error-message" id="registerConfirmPasswordError"></span>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Register</button>
+                <p class="form-footer">Already have an account? <a href="#" id="switchToLogin">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div class="modal" id="dashboardModal">
+        <div class="modal-content modal-large">
+            <span class="close" id="closeDashboard">&times;</span>
+            <h2>My Dashboard</h2>
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="orders">Orders</button>
+                <button class="tab-btn" data-tab="wishlist">Wishlist</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="support">Customer Care</button>
+                <button class="tab-btn" data-tab="reports">Reports</button>
+            </div>
+            <div class="dashboard-content">
+                <!-- Orders Tab -->
+                <div class="tab-content active" id="ordersTab">
+                    <h3>My Orders</h3>
+                    <div id="ordersList">
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Order #12345</span>
+                                <span class="order-status status-delivered">Delivered</span>
+                            </div>
+                            <div class="order-details">
+                                <p><strong>Date:</strong> 15 Dec 2024</p>
+                                <p><strong>Total:</strong> ₹2,499</p>
+                                <p><strong>Items:</strong> Wireless Headphones</p>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Order #12344</span>
+                                <span class="order-status status-shipping">In Transit</span>
+                            </div>
+                            <div class="order-details">
+                                <p><strong>Date:</strong> 20 Dec 2024</p>
+                                <p><strong>Total:</strong> ₹1,299</p>
+                                <p><strong>Items:</strong> Smart Watch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wishlist Tab -->
+                <div class="tab-content" id="wishlistTab">
+                    <h3>My Wishlist</h3>
+                    <div id="wishlistItems" class="wishlist-grid">
+                        <!-- Wishlist items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-content" id="reviewsTab">
+                    <h3>My Reviews & Comments</h3>
+                    <div id="reviewsList">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <strong>Wireless Headphones</strong>
+                                <div class="rating">★★★★★</div>
+                            </div>
+                            <p class="review-text">Excellent sound quality and comfortable fit. Highly recommended!</p>
+                            <small>Posted on 16 Dec 2024</small>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addNewReview()">Add New Review</button>
+                </div>
+
+                <!-- Customer Care Tab -->
+                <div class="tab-content" id="supportTab">
+                    <h3>Customer Care</h3>
+                    <div class="support-options">
+                        <div class="support-card">
+                            <h4>Chat Support</h4>
+                            <p>Get instant help from our support team</p>
+                            <button class="btn-secondary">Start Chat</button>
+                        </div>
+                        <div class="support-card">
+                            <h4>Email Support</h4>
+                            <p>Send us your queries via email</p>
+                            <button class="btn-secondary">Send Email</button>
+                        </div>
+                        <div class="support-card">
+                            <h4>FAQs</h4>
+                            <p>Find answers to common questions</p>
+                            <button class="btn-secondary">View FAQs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div class="tab-content" id="reportsTab">
+                    <h3>Report an Issue</h3>
+                    <form id="reportForm">
+                        <div class="form-group">
+                            <label for="reportType">Issue Type *</label>
+                            <select id="reportType" required>
+                                <option value="">Select issue type</option>
+                                <option value="product">Product Quality</option>
+                                <option value="delivery">Delivery Issue</option>
+                                <option value="payment">Payment Problem</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportDescription">Description *</label>
+                            <textarea id="reportDescription" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Shop<span>Easy</span></h3>
+                    <p>Your trusted partner for online shopping in India</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>Email: support@shopeasy.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                    <p>Address: Mumbai, India</p>
+                </div>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <div class="container">
+                <p>AI vibe coded development by <a href="https://biela.dev/" target="_blank" rel="noopener noreferrer">Biela.dev</a>, powered by <a href="https://teachmecode.ae/" target="_blank" rel="noopener noreferrer">TeachMeCode® Institute</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
